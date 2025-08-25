@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
-import products from "../data/products.js";
+import { useContext } from "react";
+import { UserDataContext } from "../App.jsx";
 
 function HomePage() {
+  const {products} = useContext(UserDataContext)
   const navigate = useNavigate();
   return (
     <div>
@@ -12,10 +14,10 @@ function HomePage() {
       <div className="product-list">
         {products.map((product) => {
           return (
-            <div className="product">
+            <div key={product.id} className="product">
               <div className="product-preview">
                 <img
-                  src="https://via.placeholder.com/250/250"
+                  src={product.image}
                   alt="some product"
                   width="250"
                   height="250"
